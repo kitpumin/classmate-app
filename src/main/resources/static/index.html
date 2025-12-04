@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8" />
+    <title>ClassMate 🎓</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+<!-- Header -->
+<div class="text-center mt-8">
+    <h1 class="text-4xl font-extrabold text-blue-600">ClassMate 🎓</h1>
+    <p class="text-gray-600 mt-2">แอปจัดตารางเรียน + จดโน้ต + โปรไฟล์ผู้ใช้</p>
+</div>
+
+<!-- Navigation Tabs -->
+<div class="flex justify-center mt-6 space-x-4">
+    <button onclick="showPage('loginPage')" class="tab-btn px-4 py-2 bg-blue-500 text-white rounded">เข้าสู่ระบบ</button>
+    <button onclick="showPage('registerPage')" class="tab-btn px-4 py-2 bg-gray-300 rounded">สมัครสมาชิก</button>
+    <button onclick="showPage('todayPage')" class="tab-btn px-4 py-2 bg-gray-300 rounded">วันนี้เรียนอะไร</button>
+    <button onclick="showPage('addPage')" class="tab-btn px-4 py-2 bg-gray-300 rounded">เพิ่มตารางเรียน</button>
+    <button onclick="showPage('notePage')" class="tab-btn px-4 py-2 bg-gray-300 rounded">บันทึกโน้ต</button>
+    <button onclick="showPage('profilePage')" class="tab-btn px-4 py-2 bg-gray-300 rounded">โปรไฟล์</button>
+</div>
+
+<!-- ------------------------- -->
+<!-- -------- LOGIN ----------- -->
+<div id="loginPage" class="page mt-10 max-w-md mx-auto bg-white p-6 rounded-xl shadow">
+    <h2 class="text-2xl font-bold mb-5 text-center">เข้าสู่ระบบ</h2>
+
+    <input id="loginUsername" class="input mt-3" placeholder="ชื่อผู้ใช้">
+    <input id="loginPassword" class="input mt-3" type="password" placeholder="รหัสผ่าน">
+
+    <button onclick="login()" class="mt-6 w-full bg-blue-600 hover:bg-blue-700 text-white py-2 rounded">
+        เข้าสู่ระบบ
+    </button>
+</div>
+
+<!-- -------------------------- -->
+<!-- ------- REGISTER ---------- -->
+<div id="registerPage" class="page hidden mt-10 max-w-md mx-auto bg-white p-6 rounded-xl shadow">
+    <h2 class="text-2xl font-bold mb-4 text-center">สมัครสมาชิก</h2>
+
+    <input id="regUsername" class="input mt-3" placeholder="ชื่อผู้ใช้">
+    <input id="regEmail" class="input mt-3" placeholder="อีเมล">
+    <input id="regPassword" class="input mt-3" type="password" placeholder="รหัสผ่าน">
+
+    <button onclick="registerUser()" class="mt-6 w-full bg-green-600 hover:bg-green-700 text-white py-2 rounded">
+        สมัครสมาชิก
+    </button>
+</div>
+
+<!-- ------------------------------ -->
+<!-- ------- TODAY PAGE ------------ -->
+<div id="todayPage" class="page hidden mt-10 max-w-2xl mx-auto">
+    <h2 class="text-3xl font-bold mb-4">📚 ตารางเรียนวันนี้</h2>
+    <div id="scheduleList" class="space-y-4"></div>
+</div>
+
+<!-- ------------------------------ -->
+<!-- ------- ADD SCHEDULE ---------- -->
+<div id="addPage" class="page hidden mt-10 max-w-xl mx-auto bg-white p-6 rounded-xl shadow">
+
+    <h2 class="text-xl font-bold">📝 บันทึกตารางเรียน</h2>
+
+    <input id="subj" class="input mt-3" placeholder="ชื่อวิชา">
+    <input id="room" class="input mt-3" placeholder="ห้องเรียน">
+    <input id="teacher" class="input mt-3" placeholder="ชื่ออาจารย์">
+
+    <select id="day" class="input mt-3">
+        <option value="MON">จันทร์</option>
+        <option value="TUE">อังคาร</option>
+        <option value="WED">พุธ</option>
+        <option value="THU">พฤหัสบดี</option>
+        <option value="FRI">ศุกร์</option>
+    </select>
+
+    <div class="flex space-x-3 mt-3">
+        <input id="start" type="time" class="input">
+        <input id="end" type="time" class="input">
+    </div>
+
+    <button onclick="saveSchedule()" class="w-full bg-blue-600 text-white py-2 mt-6 rounded">
+        บันทึกตารางเรียน
+    </button>
+</div>
+
+<!-- ------------------------------ -->
+<!-- ----------- NOTES ------------- -->
+<div id="notePage" class="page hidden mt-10 max-w-xl mx-auto bg-white p-6 rounded-xl shadow">
+    <h2 class="text-xl font-bold">✏️ บันทึกโน้ตประจำวิชา</h2>
+
+    <input id="noteSubject" class="input mt-3" placeholder="ชื่อวิชา">
+    <textarea id="noteText" class="input mt-3" rows="4" placeholder="เขียนโน้ตของคุณที่นี่..."></textarea>
+
+    <button onclick="saveNote()" class="w-full bg-gray-600 text-white py-2 mt-6 rounded">
+        บันทึกโน้ต
+    </button>
+
+    <div id="noteList" class="mt-6 space-y-3"></div>
+</div>
+
+<!-- ------------------------------ -->
+<!-- ------------ PROFILE ---------- -->
+<div id="profilePage" class="page hidden mt-10 max-w-md mx-auto bg-white p-6 rounded-xl shadow">
+    <h2 class="text-2xl font-bold">👤 โปรไฟล์</h2>
+
+    <p class="mt-4"><b>ชื่อผู้ใช้:</b> <span id="pfUsername"></span></p>
+    <p class="mt-2"><b>อีเมล:</b> <span id="pfEmail"></span></p>
+
+    <button onclick="logout()" class="mt-6 w-full bg-red-500 text-white py-2 rounded">
+        ออกจากระบบ
+    </button>
+</div>
+
+<script>
+    /* -----------------------------------
+       PAGE SWITCHER
+    -------------------------------------*/
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+        document.getElementById(pageId).classList.remove('hidden');
+
+        if (pageId === "todayPage") loadTodaySchedule();
+        if (pageId === "notePage") loadNotes();
+        if (pageId === "profilePage") loadProfile();
+    }
+
+    /* -----------------------------------
+       LOGIN
+    -------------------------------------*/
+    async function login() {
+        const res = await fetch("http://localhost:8080/api/v1/auth/login", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                username: loginUsername.value,
+                password: loginPassword.value
+            })
+        });
+
+        const data = await res.json();
+
+        if (data.token) {
+            localStorage.setItem("token", data.token);
+            alert("เข้าสู่ระบบสำเร็จ!");
+            showPage("todayPage");
+        } else {
+            alert("ชื่อผู้ใช้หรือรหัสผ่านผิด");
+        }
+    }
+
+    /* -----------------------------------
+       REGISTER
+    -------------------------------------*/
+    async function registerUser() {
+        const res = await fetch("http://localhost:8080/api/v1/auth/register", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({
+                username: regUsername.value,
+                email: regEmail.value,
+                password: regPassword.value
+            })
+        });
+
+        if (res.ok) {
+            alert("สมัครสมาชิกสำเร็จ!");
+            showPage("loginPage");
+        } else {
+            alert("เกิดข้อผิดพลาด");
+        }
+    }
+
+    /* -----------------------------------
+       SAVE SCHEDULE
+    -------------------------------------*/
+    async function saveSchedule() {
+        const token = localStorage.getItem("token");
+        if (!token) return alert("กรุณาเข้าสู่ระบบก่อน");
+
+        const schedule = {
+            subject: subj.value,
+            room: room.value,
+            teacher: teacher.value,
+            day: day.value,
+            startTime: start.value,
+            endTime: end.value
+        };
+
+        await fetch("http://localhost:8080/api/v1/schedule", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify(schedule)
+        });
+
+        alert("บันทึกสำเร็จ!");
+    }
+
+    /* -----------------------------------
+       LOAD TODAY SCHEDULE
+    -------------------------------------*/
+    async function loadTodaySchedule() {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        const res = await fetch("http://localhost:8080/api/v1/schedule/today", {
+            headers: { "Authorization": "Bearer " + token }
+        });
+
+        const data = await res.json();
+        const list = document.getElementById("scheduleList");
+        list.innerHTML = "";
+
+        data.forEach(sc => {
+            list.innerHTML += `
+                <div class="p-4 bg-white shadow rounded">
+                    <h3 class="font-bold text-lg">${sc.subject} (${sc.day})</h3>
+                    <p>${sc.startTime} - ${sc.endTime}</p>
+                    <p class="text-gray-600">${sc.room} | ${sc.teacher}</p>
+                </div>
+            `;
+        });
+    }
+
+    /* -----------------------------------
+       SAVE NOTE
+    -------------------------------------*/
+    async function saveNote() {
+        const token = localStorage.getItem("token");
+        if (!token) return alert("กรุณาเข้าสู่ระบบก่อน");
+
+        const note = {
+            subject: noteSubject.value,
+            content: noteText.value
+        };
+
+        await fetch("http://localhost:8080/api/v1/notes", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + token
+            },
+            body: JSON.stringify(note)
+        });
+
+        alert("บันทึกโน้ตสำเร็จ");
+        loadNotes();
+    }
+
+    /* -----------------------------------
+       LOAD NOTES
+    -------------------------------------*/
+    async function loadNotes() {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        const res = await fetch("http://localhost:8080/api/v1/notes", {
+            headers: { "Authorization": "Bearer " + token }
+        });
+
+        const data = await res.json();
+        const list = document.getElementById("noteList");
+        list.innerHTML = "";
+
+        data.forEach(n => {
+            list.innerHTML += `
+                <div class="p-4 bg-white shadow rounded">
+                    <h3 class="font-bold text-lg">📘 ${n.subject}</h3>
+                    <p class="mt-2">${n.content}</p>
+                </div>
+            `;
+        });
+    }
+
+    /* -----------------------------------
+       PROFILE PAGE
+    -------------------------------------*/
+    async function loadProfile() {
+        const token = localStorage.getItem("token");
+        if (!token) return;
+
+        const res = await fetch("http://localhost:8080/api/v1/user/me", {
+            headers: { "Authorization": "Bearer " + token }
+        });
+
+        const user = await res.json();
+
+        pfUsername.textContent = user.username;
+        pfEmail.textContent = user.email;
+    }
+
+    function logout() {
+        localStorage.removeItem("token");
+        alert("ออกจากระบบสำเร็จ");
+        showPage("loginPage");
+    }
+</script>
+
+<style>
+    .input {
+        width: 100%;
+        padding: 12px;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+    }
+    .page { display: block; }
+    .hidden { display: none; }
+</style>
+
+</body>
+</html>
